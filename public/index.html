@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZEYN Sushi — Yeni Günəşli | Online Sifariş</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-emblem">寿<br>司</span>
+        <div>
+          <strong>ZEYN SUŞİ</strong>
+          <small>Yeni Günəşli • Bakı</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#menu-section">Menyu</a>
+        <a href="#track-section">Sifariş İzlə</a>
+        <a href="#contact-section">Əlaqə</a>
+        <a href="/admin.html" class="admin-link">Admin</a>
+      </nav>
+
+      <button type="button" id="openCartBtn" class="cart-trigger">
+        <span>Səbət</span>
+        <span id="cartCountBadge" class="badge-pill">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-skyline" aria-hidden="true">
+      <svg viewBox="0 0 1200 220" preserveAspectRatio="none">
+        <!-- Qırmızı Yapon Günəşi & Fuci dağı + Bakı Alov Qüllələri silueti -->
+        <circle cx="480" cy="115" r="72" fill="#C8232C" opacity="0.9"/>
+        <path d="M330 220 L480 95 L630 220 Z" fill="#0B2A2F"/>
+        <path d="M442 127 L480 95 L518 127 L497 121 L480 133 L463 121 Z" fill="#F5ECDA"/>
+        <!-- Torii Qapısı -->
+        <path d="M620 135 H710 V144 H620 Z M632 153 H698 V160 H632 Z M642 144 V220 H651 V144 Z M679 144 V220 H688 V144 Z" fill="#07191C"/>
+        <!-- Bakı Alov Qüllələri -->
+        <path d="M840 220 Q845 120 885 70 Q905 130 900 220 Z" fill="#0A282D" stroke="#D4A353" stroke-width="1.5"/>
+        <path d="M915 220 Q922 105 965 48 Q985 115 978 220 Z" fill="#0C3137" stroke="#D4A353" stroke-width="1.5"/>
+        <path d="M990 220 Q998 135 1030 92 Q1048 145 1042 220 Z" fill="#0A282D" stroke="#D4A353" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-badge">İndi sifariş et, dadını evində hiss et!</div>
+      <h1>Bakıdan Tokyoya Uzanan <span class="gold-text">ZEYN Sushi</span> Ləzzəti</h1>
+      <p>
+        Yeni Günəşlidə (Şir heykəlinin yaxınlığı) təzə inqrediyentlərlə hazırlanan isti və soyuq rollar,
+        suşi burgerlər və zəngin ailə setləri.
+      </p>
+      <div class="hero-meta">
+        <div class="meta-box">
+          <strong>12:00 – 22:00</strong>
+          <span>Ödənişsiz Çatdırılma (yaxın ərazi)</span>
+        </div>
+        <div class="meta-box">
+          <strong>+994 55 575 10 15</strong>
+          <span>Sürətli WhatsApp &amp; Online Sifariş</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-layout" id="menu-section">
+    <div class="menu-controls">
+      <div class="category-tabs" id="categoryTabs">
+        <button type="button" class="tab-btn active" data-cat="all">Hamısı</button>
+        <button type="button" class="tab-btn" data-cat="set">Setlər (17)</button>
+        <button type="button" class="tab-btn" data-cat="burger">Suşi Burgerlər</button>
+        <button type="button" class="tab-btn" data-cat="snack">Snaklar</button>
+        <button type="button" class="tab-btn" data-cat="drink">İçkilər</button>
+      </div>
+      <div class="search-wrap">
+        <input type="search" id="menuSearch" placeholder="Məhsul axtar (məs: Philadelphia, Dragon, Burger)..." />
+      </div>
+    </div>
+
+    <div id="menuGrid" class="menu-grid"></div>
+  </main>
+
+  <section class="container track-panel" id="track-section">
+    <div class="section-card">
+      <h2>Sifarişini İzlə</h2>
+      <p>Sifariş zamanı sizə verilən kodu və nömrənizi daxil edərək statusu yoxlayın.</p>
+      <form id="trackForm" class="track-form">
+        <input type="text" id="trackCode" placeholder="Kod (məs: ZYN-A1B2C3)" required />
+        <input type="tel" id="trackPhone" placeholder="Telefon (məs: 0555751015)" required />
+        <button type="submit" class="btn-gold">Yoxla</button>
+      </form>
+      <div id="trackResult" class="track-result hidden"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact-section">
+    <div class="container footer-grid">
+      <div>
+        <h3>ZEYN SUŞİ 🥢</h3>
+        <p>📍 Yeni Günəşli (Şir heykəlinin yaxınlığı), Bakı</p>
+        <p>🛵 Ödənişsiz çatdırılma: 12:00 – 22:00 (yaxın ərazi)</p>
+        <p>📲 Tel / WhatsApp: <a href="tel:+994555751015">+994 55 575 10 15</a></p>
+      </div>
+      <div>
+        <h4>Sosial Şəbəkələr</h4>
+        <p><a href="https://www.instagram.com/sushizeynbaku/" target="_blank" rel="noopener noreferrer">Instagram: @sushizeynbaku</a></p>
+        <p><a href="https://www.tiktok.com/@sushizeynbaku" target="_blank" rel="noopener noreferrer">TikTok: @sushizeynbaku</a></p>
+      </div>
+      <div>
+        <h4>Hüquqi Məlumatlar</h4>
+        <p><button type="button" class="link-btn" id="openPrivacyBtn">Məxfilik Siyasəti</button></p>
+        <p><button type="button" class="link-btn" id="openCookieBtn">Kuki (Cookie) Siyasəti</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Səbət & Sifariş Drawer -->
+  <aside id="cartDrawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-backdrop" id="cartBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2>Səbətiniz</h2>
+        <button type="button" id="closeCartBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+
+      <form id="orderForm" class="order-form">
+        <input type="text" name="hp_website" id="hpWebsite" class="hp-field" tabindex="-1" autocomplete="off" />
+
+        <div class="form-row">
+          <label for="custName">Ad və Soyad *</label>
+          <input type="text" id="custName" required minlength="2" maxlength="60" placeholder="Məs: Əli Məmmədov" />
+        </div>
+        <div class="form-row">
+          <label for="custPhone">Mobil Nömrə *</label>
+          <input type="tel" id="custPhone" required placeholder="0555751015" />
+        </div>
+        <div class="form-row">
+          <label for="deliveryType">Təslim növü</label>
+          <select id="deliveryType">
+            <option value="delivery">Ünvana Çatdırılma (12:00-22:00)</option>
+            <option value="pickup">Özüm götürəcəyəm (Yeni Günəşli)</option>
+          </select>
+        </div>
+        <div class="form-row" id="addressRow">
+          <label for="custAddress">Çatdırılma Ünvanı *</label>
+          <input type="text" id="custAddress" maxlength="200" placeholder="Yeni Günəşli, V massivi, bina..." />
+        </div>
+        <div class="form-row">
+          <label for="custNote">Qeyd (isteğe bağlı)</label>
+          <input type="text" id="custNote" maxlength="200" placeholder="Soya sousu, zəng etməyin və s." />
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-line">
+            <span>Cəmi məbləğ:</span>
+            <strong id="cartTotal">0.00 ₼</strong>
+          </div>
+        </div>
+        <div id="orderError" class="form-error hidden"></div>
+        <button type="submit" id="submitOrderBtn" class="btn-crimson full-width">Sifarişi Təsdiqlə</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Sifariş Uğurlu Modalı -->
+  <div id="successModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="stamp-ok">TƏSDİQLƏNDİ</div>
+      <h2>Sifarişiniz Qəbul Edildi!</h2>
+      <p>Sifariş kodunuz: <strong id="modalTrackingCode"></strong></p>
+      <p>Cəmi məbləğ: <strong id="modalTotal"></strong></p>
+      <p class="small-muted">Kodu yadda saxlayın — onunla sifarişinizi izləyə bilərsiniz.</p>
+      <div class="modal-actions">
+        <a id="whatsappConfirmLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold">WhatsApp ilə bildiriş göndər</a>
+        <button type="button" id="closeSuccessModalBtn" class="btn-outline">Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Məxfilik & Kuki Siyasəti Modalı -->
+  <div id="legalModal" class="modal hidden">
+    <div class="modal-card legal-card">
+      <div class="drawer-head">
+        <h2 id="legalTitle">Məxfilik Siyasəti</h2>
+        <button type="button" id="closeLegalBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="legalBody" class="legal-body"></div>
+    </div>
+  </div>
+
+  <!-- Kuki Razılıq Banneri -->
+  <div id="cookieBanner" class="cookie-banner hidden">
+    <p>
+      Sayt təhlükəsizlik və səbət funksionallığı üçün zəruri kukilərdən (Cookies) istifadə edir.
+      <button type="button" class="link-btn" id="bannerCookieLink">Kuki Siyasəti</button>
+    </p>
+    <div class="cookie-actions">
+      <button type="button" id="acceptCookiesBtn" class="btn-gold">Qəbul et</button>
+      <button type="button" id="essentialCookiesBtn" class="btn-outline">Yalnız zəruri</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

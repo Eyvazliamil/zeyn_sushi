@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+certs/
+*.pem
+*.key
+*.log
+public/uploads/menu/*
+!public/uploads/menu/.gitkeep
+dist/
+build/
+.next/
